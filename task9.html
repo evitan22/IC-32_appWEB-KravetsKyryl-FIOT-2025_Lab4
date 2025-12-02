@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title></title>
+    <style>
+    .hint {
+        position: relative;
+        cursor: help;
+        color: blue;
+        text-decoration: underline;
+    }
+
+    .tooltip {
+        position: absolute;
+        bottom: 120%;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #333;
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 4px;
+        white-space: nowrap;
+        font-size: 14px;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.3s;
+        z-index: 10;
+    }
+
+    .tooltip::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border-width: 5px;
+        border-style: solid;
+        border-color: #333 transparent transparent transparent;
+    }
+
+    .hint:hover .tooltip {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    p {
+        padding-top: 100px;
+    }
+    </style>
+</head>
+
+<body>
+    <p>
+    Наведіть курсор на слово
+    <span class="hint">
+        JavaScript
+        <span class="tooltip">JavaScript - мова програмування для Web</span>
+    </span>
+    або на слово
+    <span class="hint">
+        HTML
+        <span class="tooltip">HTML описує структуру веб-сторінки</span>
+    </span>.
+    </p>
+</body>
+</html>

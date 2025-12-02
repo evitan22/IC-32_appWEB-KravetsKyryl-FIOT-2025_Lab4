@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const admin = "Admin";
+        const adminPassword = "admin";
+
+        const login = prompt("Введіть логін: ");
+        console.log(`Введено логін: ${login}`);
+
+        if (login === null || login.trim() === "") {
+            alert("Cancelled");
+        } else if (login === admin) {
+            const password = prompt("Введіть пароль:");
+            if (password === adminPassword) {
+                alert("Hello, Admin");
+            } else if (password === null || password.trim() === "") {
+                alert("Cancelled");
+            } else {
+                alert("Wrong password");
+            }
+        } else {
+            alert("I don't know you");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function randomNumber() {
+            let num = Math.floor(Math.random() * 21) - 10;
+            return num;
+        }
+
+        const rows = 3;
+        const cols = 4;
+        const matrix = [];
+
+        for (let i = 0; i < rows; i++) {
+            matrix[i] = [];
+            for (let j = 0; j < cols; j++) {
+                matrix[i][j] = randomNumber();
+            }
+        }
+        console.log(`Двовимірний масив: ${matrix}`);
+
+        const positiveArray = [];
+        const negativeArray = [];
+
+        for (let i = 0; i < matrix.length; i++) {
+            for (let j = 0; j < matrix[i].length; j++) {
+                if (matrix[i][j] > 0) {
+                    positiveArray.push(matrix[i][j]);
+                } else {
+                    negativeArray.push(matrix[i][j]);
+                }
+            }
+        }
+
+        console.log("Масив додатніх чисел:", positiveArray);
+        console.log("Масив від’ємних чисел:", negativeArray);
+
+        if (positiveArray.length >= 3) {
+            const userValue = prompt("Введіть від’ємне число:");
+
+            const number = Number(userValue);
+            if (!isNaN(number) && number < 0) {
+                positiveArray[2] = number;
+            } else {
+                console.log("Введене значення не є від’ємним числом");
+            }
+        } else {
+            console.log("У масиві додатніх чисел менше ніж 3 елементи");
+        }
+        console.log("Оновлений масив додатніх чисел:", positiveArray);
+    </script>
+</body>
+</html>
